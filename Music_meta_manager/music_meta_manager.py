@@ -20,8 +20,8 @@ def troca_artist(pasta):
                 for tag_id, value in music.items():
                     if tag_id == "TPE1":
                         artista_part = str(value)
-                        music.tags.add(mutagen.id3.TPE2(encoding=3, text=artista_part))
-                        music.tags.add(mutagen.id3.TPE1(encoding=3, text=""))
+                        music.tags.add(mutagen.id3.TPE1(encoding=3, text=artista_part))
+                        music.tags.add(mutagen.id3.TPE2(encoding=3, text=""))
                         music.save()
 
 
@@ -31,7 +31,7 @@ def define_artist(pasta, artist):
         if arquivo.endswith(".mp3"):
             caminho_arquivo = os.path.join(pasta, arquivo)
             music = mutagen.File(caminho_arquivo)
-            music.tags.add(mutagen.id3.TPE2(encoding=3, text=artist))
+            music.tags.add(mutagen.id3.TPE1(encoding=3, text=artist))
             music.save()
 
 

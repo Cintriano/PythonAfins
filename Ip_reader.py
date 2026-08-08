@@ -126,11 +126,46 @@ def pos(id_rede, redes):
         CIDR: {cidr}""")
 
 
+import requests
+from urllib.parse import quote
+
+
+def acessar_nota_sefaz(url_original):
+    # 1. Tratando a URL: Codifica apenas a parte após o 'p='
+    # Isso converte o '|' em '%7C' automaticamente
+    base_url = "http://www.sefaz.to.gov.br/nfce/qrcode?p="
+    dados_nota = url_original.split("?p=")[1]
+    url_corrigida = base_url + quote(dados_nota)
+
+    # 2. Definindo Headers para parecer um navegador real
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+    }
+
+    try:
+        # Faz a tentativa de acesso
+        resposta = requests.get(url_corrigida, headers=headers, timeout=15)
+
+        if resposta.status_code == 200:
+            return "Sucesso! A página foi acessada corretamente."
+        else:
+            return f"Erro {resposta.status_code}: O servidor recusou a requisição."
+
+    except Exception as e:
+        return f"Falha na conexão: {e}"
+
+
+
 
 
 if __name__ == "__main__":
 
-    print(divisao("201.109.100.0",[[4, 16], [2, 32], [1, 128]], 24))
+   # print(divisao("201.109.100.0",[[4, 16], [2, 32], [1, 128]], 24))
+
+    #url_teste = "http://www.sefaz.to.gov.br/nfce/qrcode?p=17260206057223038900650020002775801020380493|3|1" # 14/02/2026
+    url_teste = "http://www.sefaz.to.gov.br/nfce/qrcode?p=17260206057223038900650030002722561030300354|3|1" # 28/02/2026
+    url_teste = "http://www.sefaz.to.gov.br/nfce/qrcode?p=17260206057223038900650020002786181020392584|3|1" # 21/02/2026
+    print(acessar_nota_sefaz(url_teste))
 
     '''ip_input = ""
 
@@ -153,3 +188,4 @@ if __name__ == "__main__":
             print("IP invalido")
     else:
         print("Opção invalida")'''
+    pass
