@@ -53,12 +53,12 @@ def extrair_playlists(sp: spotipy.Spotify) -> List[Dict[str, str]]:
         else:
             playlists_response = None
 
-    print(f"Prontinho! Encontrei {len(playlists_estruturadas)} playlists para o senhor.")
+    print(f"Encontrei {len(playlists_estruturadas)} playlists.")
     return playlists_estruturadas
 
 def extrair_todas_musicas_playlists(sp: spotipy.Spotify) -> List[Dict[str, str]]:
     """Busca todas as playlists e extrai ID, Nome, Ano, Artista e ID da Playlist de cada música."""
-    print("\nIniciando a varredura de todas as suas playlists, senhor. Isso pode levar alguns segundos...")
+    print("\nIniciando a varredura de todas as suas playlists...")
 
     dados_estruturados: List[Dict[str, str]] = []
 
